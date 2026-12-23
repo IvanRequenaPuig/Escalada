@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Escalada, capas técnicas para los Alpes</title>
+    <meta name="description"
+        content="Escalada fabrica en Chamonix ropa de montaña en cuatro capas. Arrastra al escalador por la arista y descubre qué te pide la altitud.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Waiting+for+the+Sunrise&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="https://media.kolpusites.com/scree/hero-snow-ridge-starry-night.webp">
+    <link rel="preload" as="image" href="https://media.kolpusites.com/scree/hero-snow-ridge-summit-dusk.webp">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="nav" id="nav"><a class="mark" href="#top" aria-label="Escalada, volver arriba">Escalada</a>
+        <nav class="links" aria-label="Principal"><a href="#layers">Capas</a><a href="#field-test">Prueba real</a><a
+                href="#register">Registro</a><a href="#trips">Viajes</a></nav><button id="bag" type="button">Bolsa <span
+                id="count">0</span></button>
+    </header>
+    <main id="top">
+        <section class="hero" id="hero" aria-labelledby="ht">
+            <div class="copy">
+                <h1 id="ht">La altitud te viste.</h1>
+                <p>Cuatro capas de montaña hechas en Chamonix y probadas por encima de 4000 m. Recorre la arista y mira
+                    qué te pide cada mil metros.</p><a class="btn" href="#layers">Ver las capas</a>
+            </div>
+            <div class="stage" id="stage"><img class="fill photo" data-a="hero-snow-ridge-starry-night"
+                    alt="Arista nevada de los Alpes bajo un cielo estrellado, que sube desde la izquierda hasta una cumbre afilada">
+                <div class="fill night"></div>
+                <div class="fill" id="deep"></div><canvas class="fill" id="sky" aria-hidden="true"></canvas>
+                <p id="altNum" aria-hidden="true"><span id="alt">1180</span><small>m</small></p><img class="fill photo"
+                    id="mount" data-a="hero-snow-ridge-summit-dusk" alt="">
+                <div class="fill none" id="cold"></div>
+                <svg id="line" viewBox="0 0 2560 1440" aria-hidden="true">
+                    <path id="trail" stroke="#141414" stroke-opacity=".55" stroke-width="3" stroke-dasharray="2 12" />
+                    <path id="walked" stroke="#F0642D" stroke-width="5" />
+                    <circle cx="180" cy="1040" r="9" fill="#F0642D" />
+                </svg><canvas class="fill" id="snow" aria-hidden="true"></canvas>
+                <button type="button" id="climber" role="slider"
+                    aria-label="Altitud: arrastra al escalador por la arista" aria-valuemin="1180"
+                    aria-valuemax="4478"><img data-a="hero-climber-orange-shell-cutout" alt="" width="300"
+                        height="532"><span>súbeme</span></button>
+            </div>
+            <dl class="read" aria-live="polite">
+                <div>
+                    <dt>Aire en la arista</dt>
+                    <dd id="air">+9 °C</dd>
+                </div>
+                <div>
+                    <dt>Viento</dt>
+                    <dd id="wnow" style="color:var(--signal)">8 km/h</dd>
+                </div>
+                <div>
+                    <dt>Capas puestas</dt>
+                    <dd id="on">1</dd>
+                </div>
+            </dl>
+            <aside class="stack" aria-live="polite" aria-label="Lo que llevas a esta altitud">
+                <div class="pile" id="pile"></div>
+                <p>Lo que llevas a <strong id="salt">1180 m</strong></p>
+                <div class="row"><output id="total">€95</output><button type="button" class="btn"
+                        data-add="stack">Añadir conjunto</button></div>
+            </aside>
+        </section>
+        <section class="layers" id="layers" aria-labelledby="lt">
+            <div class="track" id="track">
+                <div class="panel intro">
+                    <h2 id="lt">Cuatro capas, un sistema.</h2>
+                    <p>Cada prenda hace un trabajo y da el relevo a la siguiente. Empieza con merino en el aparcamiento,
+                        suma abrigo en el collado, cierra la chaqueta cuando gire el viento y ponte el plumífero en cada
+                        parada.</p>
+                </div><svg id="route" aria-hidden="true">
+                    <path id="ground" fill="#141414" fill-opacity=".42" />
+                    <path id="rt" stroke="#F7F7F5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 10" />
+                    <path id="rd" stroke="#F0642D" stroke-width="4" pathLength="1" />
+                </svg>
+            </div>
+        </section>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <filter id="ice" x="-4%" y="-12%" width="108%" height="124%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="g" />
+                <feDisplacementMap id="edge" in="SourceGraphic" in2="g" scale="3" xChannelSelector="R"
+                    yChannelSelector="G" result="r" />
+                <feColorMatrix in="g" values="0 0 0 0 .62 0 0 0 0 .72 0 0 0 0 .76 0 0 0 -3 1.75" result="f" />
+                <feComposite in="f" in2="r" operator="in" result="fr" />
+                <feMerge>
+                    <feMergeNode in="r" />
+                    <feMergeNode in="fr" />
+                </feMerge>
+            </filter>
+        </svg>
+        <section class="storm" id="field-test" aria-labelledby="st"><video id="video" muted loop playsinline
+                preload="none" aria-hidden="true"
+                poster="https://media.kolpusites.com/scree/storm-snow-on-orange-shell-poster.webp">
+                <source src="https://media.kolpusites.com/scree/storm-snow-on-orange-shell-loop.mp4" type="video/mp4">
+            </video>
+            <p class="lede">Nuestro guía llevó la chaqueta en la Aiguille d'Argentière durante la tormenta del 9 de
+                febrero, desde el alba hasta volver al refugio.</p>
+            <div class="freeze">
+                <h2 class="phr" id="st" data-time="08:10">Probada en la cara norte.</h2>
+                <p class="phr" data-time="09:40">Capucha sobre el casco.</p>
+                <p class="phr" data-time="11:05">21 bajo cero en la arista.</p>
+                <p class="phr" data-time="12:30">No pasa ni una gota.</p>
+                <p class="phr" data-time="15:20">Seco por dentro.</p>
+            </div>
+            <p class="gauge"><span>km/h de viento en la cara norte a las <b id="time">08:10</b></span><output
+                    id="wind">0</output></p>
+        </section>
+        <section class="register" id="register" aria-labelledby="rg">
+            <div class="head">
+                <h2 id="rg">Firmado en la cima.</h2>
+                <p>Cada cumbre guiada termina con una línea en el libro del refugio. Seis de este verano, con quienes
+                    las escribieron y lo que llevaban puesto.</p>
+            </div>
+            <div class="lineup" id="lineup"></div>
+        </section>
+        <section class="camp" id="basecamp" aria-labelledby="bt"><img class="tent" data-a="camp-tent-door-open-peaks"
+                alt="Vista desde dentro de una tienda naranja al amanecer: un pico nevado enmarcado por la puerta abierta"><img
+                class="tent" id="closed" data-a="camp-tent-closed-inside" alt=""><svg id="pull" viewBox="0 0 26 62"
+                aria-hidden="true">
+                <rect x="7" width="12" height="16" rx="3" />
+                <path d="M9 14h8l3 40a7 7 0 0 1-14 0z" />
+            </svg>
+            <div class="camp-copy">
+                <h2 id="bt">Sube con nosotros.</h2>
+                <div class="label">
+                    <p>Cinco viajes guiados el próximo verano con nuestros guías de Chamonix. Cordadas pequeñas, todas
+                        las capas en préstamo y una tienda con estas vistas.</p><a class="btn" href="#trips">Ver los
+                        viajes 2027</a>
+                </div>
+            </div>
+            <p id="note">5:40 de la mañana, fuera de la tienda<svg viewBox="0 0 90 54" aria-hidden="true">
+                    <path d="M4 48C30 46 58 34 80 10M66 12l15-3-2 15" />
+                </svg></p>
+            <svg class="torn" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#efe9dc"
+                    d="M0 52L66 58 104 40 150 54 188 36 300 60 344 38 470 58 590 34 640 56 770 38 904 58 1036 36 1080 56 1210 38 1340 58 1440 50V120H0Z" />
+                <path fill="#244036"
+                    d="M0 66L118 58 204 56 322 76 362 58 488 74 612 54 660 72 790 58 922 74 1054 56 1186 70 1314 62 1440 66V120H0Z" />
+            </svg>
+        </section>
+        <section class="trips" id="trips" aria-labelledby="tt">
+            <div class="head">
+                <h2 id="tt">Cinco cumbres, verano 2027.</h2>
+                <p>Guía titulado, noches en refugio y las cuatro capas en préstamo en tu talla. Cada pico está dibujado
+                    tan alto como la cumbre que alcanzas.</p>
+            </div>
+            <ul class="range" id="range"></ul>
+        </section>
+    </main>
+    <footer>
+        <section id="forecast" aria-labelledby="ft">
+            <div class="fhead">
+                <h2 id="ft"><span>El parte en<i></i></span><span>tu correo.<i></i></span></h2>
+                <p>Cada viernes a las siete: viento, isoterma cero y qué rutas están en condiciones, escrito por
+                    nuestros guías en el refugio.</p>
+            </div>
+            <form id="news"><label>Tu correo<input type="email" placeholder="tu@correo.com" required
+                        autocomplete="email"></label><label>Macizo<select id="massif">
+                        <option>Mont Blanc
+                        <option>Écrins
+                        <option>Gran Paradiso
+                        <option>Valais
+                    </select></label><label>Tu nivel<select>
+                        <option>Travesías glaciares
+                        <option>Primeros cuatromiles
+                        <option>Aristas técnicas
+                    </select></label><button class="btn" type="submit">Apuntarme</button></form>
+            <p id="done" role="status"></p><canvas id="drift" aria-hidden="true"></canvas>
+        </section>
+        <div class="cols">
+            <div>
+                <h3>Tienda</h3>
+                <ul>
+                    <li><a href="#layers">Las cuatro capas</a>
+                    <li><a href="#field-test">Pruebas reales</a>
+                    <li><a href="#top">Reparación de por vida</a>
+                </ul>
+            </div>
+            <div>
+                <h3>Montaña</h3>
+                <ul>
+                    <li><a href="#trips">Viajes 2027</a>
+                    <li><a href="#register">Registro de cumbres</a>
+                    <li><a href="#basecamp">Sube con nosotros</a>
+                </ul>
+            </div>
+            <div>
+                <h3>Taller</h3>
+                <ul>
+                    <li>22 Rue des Séracs
+                    <li>74400 Chamonix, Francia
+                    <li><a href="mailto:hola@escalada.example">hola@escalada.example</a>
+                </ul>
+            </div>
+        </div>
+        <div class="base"><span>© 2026 Escalada Mountain Works</span><span>Abierto todos los días de 9:00 a 19:00,
+                cerrado cuando el parte es perfecto</span></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

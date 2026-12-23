@@ -1,0 +1,1161 @@
+:root {
+    --green: #244036;
+    --night: #17291F;
+    --deep: #1D3A2D;
+    --soft: #2E5243;
+    --snow: #F7F7F5;
+    --paper: #FBFAF4;
+    --rock: #141414;
+    --signal: #F0642D;
+    --top: #0B1510;
+    --slope: #263733;
+    --dim: rgba(247, 247, 245, .74);
+    --ink: rgba(20, 20, 20, .72);
+    --m: clamp(20px, 4vw, 64px);
+    --hand: 'Waiting for the Sunrise', 'Bradley Hand', cursive
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--rock);
+    color: var(--snow);
+    font: 400 17px/1.5 Switzer, 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden
+}
+
+img,
+video,
+svg {
+    display: block;
+    max-width: 100%
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+    margin: 0
+}
+
+a {
+    color: inherit
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit
+}
+
+:focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px
+}
+
+h1,
+h2,
+.big {
+    font-weight: 300;
+    line-height: .92;
+    letter-spacing: -.05em;
+    text-wrap: balance
+}
+
+h2 {
+    font-size: clamp(56px, 7.6vw, 136px)
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    background: var(--signal);
+    color: var(--rock);
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.ghost {
+    background: none;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor
+}
+
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px var(--m)
+}
+
+.nav.is-dark {
+    background: var(--night)
+}
+
+.nav a {
+    text-decoration: none
+}
+
+.mark {
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: -.05em
+}
+
+.links {
+    display: flex;
+    gap: 32px;
+    font-size: 15px
+}
+
+#bag {
+    min-height: 40px;
+    border: 0;
+    background: var(--snow);
+    color: var(--rock);
+    padding: 0 16px
+}
+
+.hero {
+    height: 100svh;
+    min-height: 680px;
+    position: relative;
+    overflow: hidden;
+    background: var(--top)
+}
+
+.stage,
+.stage>.fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%
+}
+
+.stage {
+    --px: 50%
+}
+
+.photo {
+    object-fit: cover;
+    object-position: var(--px) 50%
+}
+
+.night {
+    background: linear-gradient(var(--night), var(--green) 44%, var(--soft) 66%, var(--soft) 82%)
+}
+
+#deep {
+    opacity: 0;
+    background: linear-gradient(#050A07, var(--top) 52%, var(--night) 74%, var(--deep) 88%)
+}
+
+#cold {
+    background: var(--night);
+    opacity: 0
+}
+
+canvas.fill,
+.fill.none {
+    pointer-events: none
+}
+
+#altNum {
+    position: absolute;
+    font-weight: 300;
+    letter-spacing: -.065em;
+    line-height: .74;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums
+}
+
+#altNum small {
+    font-size: .2em
+}
+
+#line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke-linecap: round
+}
+
+#climber {
+    position: absolute;
+    width: max(44px, var(--cw, 64px));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    transform: translate(-50%, -94%);
+    z-index: 3
+}
+
+#climber img {
+    width: var(--cw, 64px);
+    height: auto;
+    margin: auto
+}
+
+#climber span {
+    position: absolute;
+    left: 105%;
+    top: 30%;
+    white-space: nowrap;
+    color: var(--signal);
+    font: 26px var(--hand)
+}
+
+.touched #climber span {
+    opacity: 0
+}
+
+.copy {
+    position: absolute;
+    left: var(--m);
+    top: clamp(92px, 13vh, 132px);
+    max-width: min(600px, 44vw);
+    z-index: 4
+}
+
+h1 {
+    font-size: clamp(56px, 6vw, 100px)
+}
+
+.copy p {
+    max-width: 380px;
+    margin: 20px 0 24px;
+    color: var(--dim)
+}
+
+.read {
+    position: absolute;
+    left: var(--m);
+    bottom: 6vh;
+    display: flex;
+    gap: 48px;
+    z-index: 4
+}
+
+.read div {
+    display: flex;
+    flex-direction: column-reverse
+}
+
+.read dt {
+    font-size: 14px
+}
+
+.read dd {
+    font-size: clamp(44px, 4.6vw, 76px);
+    font-weight: 300;
+    letter-spacing: -.05em;
+    line-height: 1
+}
+
+.stack {
+    position: absolute;
+    right: var(--m);
+    bottom: 6vh;
+    width: clamp(200px, 16vw, 244px);
+    z-index: 4
+}
+
+.pile {
+    height: 250px;
+    position: relative
+}
+
+.card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 17px 40px;
+    background: var(--night);
+    transform-origin: 50% 100%;
+    opacity: 0
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover
+}
+
+.card figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap
+}
+
+.card b {
+    color: var(--signal)
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px
+}
+
+#total {
+    font-size: 42px;
+    font-weight: 300
+}
+
+.layers {
+    background: var(--snow);
+    color: var(--rock);
+    position: relative;
+    overflow: hidden
+}
+
+.track {
+    display: flex;
+    flex-direction: column
+}
+
+.panel {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    flex: none;
+    overflow: hidden
+}
+
+.intro {
+    width: min(100vw, 820px);
+    padding: 120px var(--m);
+    display: grid;
+    align-content: center;
+    gap: 28px
+}
+
+.intro h2,
+.head h2 {
+    color: var(--green)
+}
+
+.intro p {
+    max-width: 440px;
+    color: var(--ink)
+}
+
+.poster {
+    background: var(--bg);
+    color: var(--snow)
+}
+
+.ph-img {
+    position: absolute;
+    top: 17%;
+    left: 2vw;
+    height: 64%;
+    max-width: none;
+    aspect-ratio: 1200/656;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000);
+    mask-image: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000)
+}
+
+.spec {
+    position: absolute;
+    left: var(--m);
+    top: 96px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 12px;
+    font-size: 14px;
+    z-index: 2
+}
+
+.spec dt {
+    font-weight: 600
+}
+
+.side {
+    position: absolute;
+    right: var(--m);
+    top: 92px;
+    bottom: 6vh;
+    width: min(40vw, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    z-index: 2
+}
+
+.side h3 {
+    font-size: clamp(64px, 7.2vw, 124px)
+}
+
+.palt {
+    margin-top: 18px;
+    writing-mode: vertical-rl;
+    font-weight: 300;
+    font-size: clamp(96px, 17vh, 172px);
+    line-height: .8;
+    letter-spacing: -.06em;
+    color: var(--signal)
+}
+
+.palt small {
+    font-size: .32em
+}
+
+.buy {
+    margin-top: auto;
+    display: grid;
+    justify-items: inherit;
+    gap: 12px
+}
+
+.buy p {
+    max-width: 300px;
+    font-size: 15px
+}
+
+.buy div {
+    display: flex;
+    align-items: center;
+    gap: 18px
+}
+
+.buy strong {
+    font-size: 52px;
+    font-weight: 300
+}
+
+.flip .ph-img {
+    left: auto;
+    right: 2vw
+}
+
+.flip .spec {
+    left: auto;
+    right: var(--m)
+}
+
+.flip .side {
+    right: auto;
+    left: var(--m);
+    align-items: flex-start;
+    text-align: left
+}
+
+.flip .buy div {
+    flex-direction: row-reverse
+}
+
+#route {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 30vh;
+    pointer-events: none;
+    z-index: 1;
+    fill: none
+}
+
+.is-h .track {
+    flex-direction: row;
+    width: max-content;
+    height: 100vh
+}
+
+.is-h .panel {
+    height: 100vh;
+    min-height: 0
+}
+
+.is-h #route {
+    display: block
+}
+
+.storm {
+    height: 100vh;
+    min-height: 640px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 104px var(--m) 5vh;
+    background: var(--night)
+}
+
+.storm video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.storm:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#17291fb8, #17291f40 40%, #17291f40 60%, #17291fcc)
+}
+
+.storm>:not(video) {
+    position: relative;
+    z-index: 2
+}
+
+.lede {
+    max-width: 360px
+}
+
+.freeze {
+    display: grid;
+    place-items: center;
+    filter: url(#ice)
+}
+
+.phr {
+    grid-area: 1/1;
+    max-width: 10.5em;
+    text-align: center;
+    font-size: clamp(52px, 8.4vw, 150px);
+    font-weight: 400
+}
+
+.wd {
+    display: inline-block;
+    white-space: nowrap
+}
+
+.ch {
+    display: inline-block
+}
+
+.gauge {
+    justify-self: end;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px
+}
+
+.gauge span {
+    max-width: 230px;
+    font-size: 15px;
+    text-align: right
+}
+
+#wind {
+    font-size: clamp(120px, 16vw, 260px);
+    line-height: .76;
+    font-weight: 300;
+    color: var(--signal);
+    font-variant-numeric: tabular-nums
+}
+
+.register {
+    background: var(--snow);
+    color: var(--rock);
+    padding: clamp(110px, 15vh, 170px) var(--m) 100px
+}
+
+.head {
+    display: grid;
+    grid-template-columns: 1fr .62fr;
+    gap: 40px;
+    align-items: end
+}
+
+.head p {
+    max-width: 400px;
+    justify-self: end
+}
+
+.lineup {
+    --s: clamp(430px, 40vw, 620px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 5vh
+}
+
+.climb {
+    width: max(calc(var(--h)*var(--s)*var(--ar)), 200px)
+}
+
+.fig {
+    height: calc(var(--h)*var(--s));
+    position: relative
+}
+
+.fig>img {
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: .4s
+}
+
+.kit {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: grid;
+    gap: 6px
+}
+
+.kit img {
+    width: 74px;
+    height: 46px;
+    object-fit: cover;
+    opacity: 0;
+    transition: .3s
+}
+
+.has-on .climb:not(.is-on) .fig>img {
+    opacity: .38;
+    filter: saturate(.4)
+}
+
+.is-on .kit img {
+    opacity: 1
+}
+
+figcaption .big {
+    font-size: clamp(38px, 3.2vw, 54px);
+    color: var(--green)
+}
+
+.climb figcaption {
+    border-top: 2px solid var(--green);
+    padding-top: 16px
+}
+
+.hand {
+    font: 22px/1.1 var(--hand);
+    margin-top: 8px
+}
+
+.wore {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--signal);
+    margin-top: 8px
+}
+
+.camp {
+    height: 100vh;
+    min-height: 640px;
+    position: relative;
+    overflow: hidden
+}
+
+.tent {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+#closed,
+#pull {
+    display: none
+}
+
+.zip #closed,
+.zip #pull {
+    display: block
+}
+
+#pull {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 32px;
+    fill: var(--rock);
+    stroke: var(--paper)
+}
+
+.camp-copy {
+    position: absolute;
+    left: var(--m);
+    top: 13vh;
+    max-width: min(330px, 24vw);
+    color: var(--night);
+    z-index: 2
+}
+
+.camp h2 {
+    font-size: clamp(60px, 6.2vw, 108px)
+}
+
+.label {
+    margin-top: 22px;
+    padding: 22px;
+    background: var(--paper);
+    color: var(--rock);
+    outline: 1.5px dashed #24403680;
+    outline-offset: -8px;
+    box-shadow: 0 18px 40px -20px #0008
+}
+
+.label .btn {
+    margin-top: 16px;
+    background: var(--night);
+    color: var(--snow)
+}
+
+#note {
+    position: absolute;
+    left: 47%;
+    top: 60%;
+    font: 30px var(--hand);
+    transform: rotate(-4deg);
+    transition: opacity .6s
+}
+
+#note svg {
+    width: 90px;
+    margin: -26px 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2
+}
+
+.torn {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: clamp(60px, 9vw, 130px)
+}
+
+.trips {
+    background: var(--green);
+    padding: 80px var(--m) 120px
+}
+
+.range {
+    list-style: none;
+    padding: 0;
+    margin: 80px 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+.peak {
+    position: relative
+}
+
+.pstage {
+    height: clamp(340px, 50vh, 500px);
+    position: relative
+}
+
+.shape {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 70%, 9% 64%, 17% 67%, calc(var(--px) - 22%) calc(var(--t) + 17%), calc(var(--px) - 13%) calc(var(--t) + 9%), calc(var(--px) - 6%) calc(var(--t) + 4%), var(--px) var(--t), calc(var(--px) + 6%) calc(var(--t) + 7%), calc(var(--px) + 12%) calc(var(--t) + 5%), calc(var(--px) + 22%) calc(var(--t) + 19%), 84% 63%, 92% 66%, 100% 70%, 100% 100%, 0 100%)
+}
+
+.shape img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.hit {
+    position: absolute;
+    left: var(--px);
+    top: var(--t);
+    transform: translate(-50%, calc(-100% - 12px));
+    border: 0;
+    background: none;
+    white-space: nowrap;
+    cursor: pointer
+}
+
+.hit .big {
+    display: block;
+    font-size: clamp(32px, 2.8vw, 48px)
+}
+
+.info {
+    padding: 22px 18px 0 0;
+    font-size: 15px
+}
+
+.info .big {
+    font-size: 44px;
+    margin-top: 14px
+}
+
+.info small {
+    display: block;
+    font-size: 13px;
+    color: var(--dim);
+    margin-bottom: 14px
+}
+
+.info .btn {
+    background: none;
+    color: var(--snow);
+    box-shadow: inset 0 0 0 1.5px #f7f7f580
+}
+
+.has-on .peak:not(.is-on) {
+    opacity: .6
+}
+
+.peak.is-on .hit {
+    color: var(--signal)
+}
+
+.peak.is-on .btn {
+    background: var(--signal);
+    color: var(--rock)
+}
+
+footer {
+    padding: 100px var(--m) 36px
+}
+
+footer h2 {
+    font-size: clamp(58px, 12vw, 210px);
+    color: var(--signal)
+}
+
+footer h2 span {
+    display: block;
+    white-space: nowrap
+}
+
+.fhead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 48px;
+    align-items: end
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 36px;
+    align-items: end;
+    margin-top: 100px
+}
+
+label {
+    font-size: 14px;
+    min-width: 0
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-bottom: 1px solid #f7f7f58c;
+    background: none;
+    font-size: 19px
+}
+
+option {
+    color: var(--rock)
+}
+
+#done {
+    color: var(--signal);
+    min-height: 3em;
+    margin-top: 12px
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    border-top: 1px solid #f7f7f529;
+    padding-top: 28px
+}
+
+.cols ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px
+}
+
+.base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 40px;
+    font-size: 14px
+}
+
+@media(max-width:900px) {
+    .links {
+        display: none
+    }
+
+    .hero {
+        height: auto;
+        min-height: 0
+    }
+
+    .copy,
+    .read,
+    .stack {
+        position: relative;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0
+    }
+
+    .copy {
+        max-width: none;
+        padding: 96px var(--m) 8px
+    }
+
+    h1 {
+        font-size: clamp(50px, 14vw, 72px)
+    }
+
+    .stage {
+        position: relative;
+        height: 68vw;
+        --px: 21%
+    }
+
+    #climber span {
+        font-size: 20px
+    }
+
+    .read,
+    .stack {
+        background: var(--slope);
+        width: auto;
+        padding: 18px var(--m);
+        gap: 26px
+    }
+
+    .read dd {
+        font-size: 44px
+    }
+
+    .pile {
+        display: none
+    }
+
+    .panel {
+        min-height: 0;
+        width: 100%
+    }
+
+    .intro {
+        padding: 96px var(--m) 56px
+    }
+
+    .poster {
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--m) 40px
+    }
+
+    .ph-img,
+    .flip .ph-img {
+        position: relative;
+        inset: auto;
+        width: calc(100% + 2*var(--m));
+        height: auto;
+        margin: 0 calc(-1*var(--m));
+        aspect-ratio: 16/11;
+        mask: none;
+        -webkit-mask: none
+    }
+
+    .side,
+    .flip .side {
+        position: static;
+        width: auto;
+        align-items: flex-start;
+        text-align: left;
+        gap: 12px
+    }
+
+    .palt {
+        writing-mode: horizontal-tb;
+        font-size: 64px
+    }
+
+    .spec,
+    .flip .spec {
+        order: 1;
+        position: static;
+        margin-top: 24px
+    }
+
+    .flip .buy div {
+        flex-direction: row
+    }
+
+    .storm {
+        height: auto;
+        min-height: 100vh
+    }
+
+    .phr {
+        font-size: 52px
+    }
+
+    .gauge {
+        justify-self: start;
+        flex-direction: column-reverse;
+        align-items: flex-start
+    }
+
+    .gauge span {
+        text-align: left
+    }
+
+    .head,
+    .fhead {
+        grid-template-columns: 1fr;
+        gap: 20px
+    }
+
+    .head p {
+        justify-self: start
+    }
+
+    .lineup {
+        --s: 300px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 16px
+    }
+
+    .climb {
+        width: 100%;
+        text-align: center
+    }
+
+    .fig>img {
+        margin: auto
+    }
+
+    .kit {
+        display: none
+    }
+
+    .camp-copy {
+        top: auto;
+        bottom: clamp(90px, 12vh, 130px);
+        max-width: calc(100vw - 2*var(--m));
+        color: var(--snow)
+    }
+
+    #note {
+        display: none
+    }
+
+    .range {
+        grid-template-columns: 1fr;
+        gap: 36px
+    }
+
+    .pstage {
+        height: 260px
+    }
+
+    form {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 40px
+    }
+
+    .cols {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+.register {
+    overflow: hidden
+}
+
+@media(max-width:900px) {
+    .read {
+        gap: 16px;
+        justify-content: space-between
+    }
+
+    .read dd {
+        font-size: clamp(30px, 9.5vw, 44px);
+        white-space: nowrap
+    }
+
+    .cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        overflow-wrap: anywhere
+    }
+
+    footer h2 {
+        font-size: clamp(46px, 15vw, 84px)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition-duration: .01ms !important
+    }
+}
+
+#forecast {
+    position: relative;
+    margin: 0 calc(-1*var(--m));
+    padding: 24px var(--m) 0
+}
+
+#drift {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 3
+}
+
+footer h2 i {
+    display: inline-block;
+    width: 0;
+    height: 0
+}
